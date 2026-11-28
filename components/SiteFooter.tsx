@@ -21,6 +21,11 @@ export default function SiteFooter() {
                 강의실
               </Link>
             </li>
+            <li>
+              <Link href="/privacy" className="font-semibold hover:text-brand">
+                개인정보처리방침
+              </Link>
+            </li>
           </ul>
         </nav>
       </div>
