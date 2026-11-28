@@ -1,69 +1,99 @@
-import Image from "next/image";
+import Link from "next/link";
+import CourseCard from "@/components/CourseCard";
+import { courses } from "@/lib/catalog";
+
+const features = [
+  {
+    title: "실무 중심",
+    body: "이론보다 바로 써먹는 예제로 배웁니다. 강의를 들은 날부터 업무에 적용할 수 있습니다.",
+  },
+  {
+    title: "단계별 과정",
+    body: "입문부터 실전까지 수준별로 나눠 내게 맞는 강의부터 시작할 수 있습니다.",
+  },
+  {
+    title: "언제든 다시 보기",
+    body: "강의실에서 수강 중인 강의를 원하는 시간에 반복해서 볼 수 있습니다.",
+  },
+];
 
 export default function Home() {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.tsx
-            </code>{" "}
-            file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
+    <main>
+      <section className="bg-gradient-to-b from-brand-soft to-white">
+        <div className="mx-auto max-w-6xl px-4 py-20 sm:py-28">
+          <p className="mb-4 text-sm font-semibold text-brand">
+            네오비 AI 아카데미
           </p>
+          <h1 className="mb-6 text-3xl font-bold leading-tight text-ink sm:text-5xl">
+            일하는 방식을 바꾸는
+            <br />
+            생성형 AI 강의
+          </h1>
+          <p className="mb-10 max-w-xl text-base leading-relaxed text-ink-soft sm:text-lg">
+            처음 AI를 접하는 분부터 업무 자동화를 고민하는 분까지, 필요한 만큼
+            배우고 바로 활용하세요.
+          </p>
+          <div className="flex flex-wrap gap-3">
+            <Link
+              href="/courses"
+              className="rounded-xl bg-brand px-6 py-3 font-semibold text-white transition-colors hover:bg-brand-dark"
+            >
+              강의 둘러보기
+            </Link>
+            <Link
+              href="/classroom"
+              className="rounded-xl border border-line bg-white px-6 py-3 font-semibold text-ink transition-colors hover:border-brand hover:text-brand"
+            >
+              내 강의실
+            </Link>
+          </div>
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
+      </section>
+
+      <section id="about" className="mx-auto max-w-6xl scroll-mt-20 px-4 py-16">
+        <h2 className="mb-2 text-2xl font-bold text-ink">강의 소개</h2>
+        <p className="mb-10 text-ink-soft">
+          네오비 AI 아카데미는 이런 점을 중요하게 생각합니다.
+        </p>
+        <ul className="grid gap-6 sm:grid-cols-3">
+          {features.map((feature) => (
+            <li
+              key={feature.title}
+              className="rounded-2xl border border-line bg-surface p-6"
+            >
+              <h3 className="mb-2 text-lg font-bold text-ink">
+                {feature.title}
+              </h3>
+              <p className="text-sm leading-relaxed text-ink-soft">
+                {feature.body}
+              </p>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <section className="mx-auto max-w-6xl px-4 pb-20">
+        <div className="mb-8 flex items-end justify-between gap-4">
+          <div>
+            <h2 className="mb-2 text-2xl font-bold text-ink">추천 강의</h2>
+            <p className="text-ink-soft">지금 수강할 수 있는 강의입니다.</p>
+          </div>
+          <Link
+            href="/courses"
+            className="shrink-0 text-sm font-semibold text-brand hover:underline"
           >
-            <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+            전체 보기
+          </Link>
         </div>
-      </main>
-    </div>
+        <ul className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          {courses.slice(0, 3).map((course) => (
+            <li key={course.slug}>
+              <CourseCard course={course} />
+            </li>
+          ))}
+        </ul>
+      </section>
+    </main>
   );
 }

@@ -1,7 +1,7 @@
 import { Suspense } from "react";
 import { signIn } from "@/auth";
 
-export const metadata = { title: "로그인 | 네오비 AI 아카데미" };
+export const metadata = { title: "로그인" };
 
 // 다른 사이트로 빠져나가지 않도록 경로 부분만 꺼내 씁니다.
 function safeCallback(url: string | string[] | undefined) {
