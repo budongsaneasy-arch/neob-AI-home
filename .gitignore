@@ -1,0 +1,23 @@
+# 의존성 / 빌드 산출물
+node_modules/
+dist/
+build/
+*.local
+
+# OS
+Thumbs.db
+desktop.ini
+.DS_Store
+
+# 편집기
+.vscode/
+.idea/
+
+# 환경 변수 · 키
+.env
+.env.*
+!.env.example
+
+# 로그
+*.log
+npm-debug.log*
