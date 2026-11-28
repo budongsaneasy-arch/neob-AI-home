@@ -2,7 +2,7 @@ import { Suspense } from "react";
 import { requireUser } from "@/lib/dal";
 import { getMyCourses } from "@/lib/courses";
 
-export const metadata = { title: "내 강의실 | 네오비 AI 아카데미" };
+export const metadata = { title: "내 강의실" };
 
 async function Classroom() {
   const user = await requireUser("/classroom");

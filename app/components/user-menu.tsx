@@ -1,7 +1,10 @@
 import Link from "next/link";
+import { connection } from "next/server";
 import { auth, signOut } from "@/auth";
 
 export async function UserMenu() {
+  // 세션 읽기는 요청 시점에만 하도록 표시합니다(미리 렌더링 중 crypto 경고 방지).
+  await connection();
   const session = await auth();
 
   if (!session?.user) {
@@ -17,7 +20,7 @@ export async function UserMenu() {
       <Link href="/classroom" className="font-medium hover:underline">
         내 강의실
       </Link>
-      <span className="text-zinc-500">{session.user.name}님</span>
+      <span className="hidden text-zinc-500 sm:inline">{session.user.name}님</span>
       <form
         action={async () => {
           "use server";
